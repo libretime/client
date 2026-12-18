@@ -146,7 +146,7 @@ void (empty response body)
 ## `showInstancesList()`
 
 ```php
-showInstancesList(): \Libretime\Client\Model\ShowInstance[]
+showInstancesList($ends_after, $starts_before): \Libretime\Client\Model\ShowInstance[]
 ```
 
 
@@ -175,9 +175,11 @@ $apiInstance = new Libretime\Client\Api\ShowInstancesApi(
     new GuzzleHttp\Client(),
     $config
 );
+$ends_after = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime
+$starts_before = new \DateTime('2013-10-20T19:20:30+01:00'); // \DateTime
 
 try {
-    $result = $apiInstance->showInstancesList();
+    $result = $apiInstance->showInstancesList($ends_after, $starts_before);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling ShowInstancesApi->showInstancesList: ', $e->getMessage(), PHP_EOL;
@@ -186,7 +188,10 @@ try {
 
 ### Parameters
 
-This endpoint does not need any parameter.
+| Name | Type | Description  | Notes |
+| ------------- | ------------- | ------------- | ------------- |
+| **ends_after** | **\DateTime**|  | [optional] |
+| **starts_before** | **\DateTime**|  | [optional] |
 
 ### Return type
 

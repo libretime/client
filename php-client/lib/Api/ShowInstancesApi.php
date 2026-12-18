@@ -626,30 +626,34 @@ class ShowInstancesApi
     /**
      * Operation showInstancesList
      *
+     * @param  \DateTime|null $ends_after ends_after (optional)
+     * @param  \DateTime|null $starts_before starts_before (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['showInstancesList'] to see the possible values for this operation
      *
      * @throws \Libretime\Client\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \Libretime\Client\Model\ShowInstance[]
      */
-    public function showInstancesList(string $contentType = self::contentTypes['showInstancesList'][0])
+    public function showInstancesList($ends_after = null, $starts_before = null, string $contentType = self::contentTypes['showInstancesList'][0])
     {
-        list($response) = $this->showInstancesListWithHttpInfo($contentType);
+        list($response) = $this->showInstancesListWithHttpInfo($ends_after, $starts_before, $contentType);
         return $response;
     }
 
     /**
      * Operation showInstancesListWithHttpInfo
      *
+     * @param  \DateTime|null $ends_after (optional)
+     * @param  \DateTime|null $starts_before (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['showInstancesList'] to see the possible values for this operation
      *
      * @throws \Libretime\Client\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \Libretime\Client\Model\ShowInstance[], HTTP status code, HTTP response headers (array of strings)
      */
-    public function showInstancesListWithHttpInfo(string $contentType = self::contentTypes['showInstancesList'][0])
+    public function showInstancesListWithHttpInfo($ends_after = null, $starts_before = null, string $contentType = self::contentTypes['showInstancesList'][0])
     {
-        $request = $this->showInstancesListRequest($contentType);
+        $request = $this->showInstancesListRequest($ends_after, $starts_before, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -723,14 +727,16 @@ class ShowInstancesApi
     /**
      * Operation showInstancesListAsync
      *
+     * @param  \DateTime|null $ends_after (optional)
+     * @param  \DateTime|null $starts_before (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['showInstancesList'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function showInstancesListAsync(string $contentType = self::contentTypes['showInstancesList'][0])
+    public function showInstancesListAsync($ends_after = null, $starts_before = null, string $contentType = self::contentTypes['showInstancesList'][0])
     {
-        return $this->showInstancesListAsyncWithHttpInfo($contentType)
+        return $this->showInstancesListAsyncWithHttpInfo($ends_after, $starts_before, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -741,15 +747,17 @@ class ShowInstancesApi
     /**
      * Operation showInstancesListAsyncWithHttpInfo
      *
+     * @param  \DateTime|null $ends_after (optional)
+     * @param  \DateTime|null $starts_before (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['showInstancesList'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function showInstancesListAsyncWithHttpInfo(string $contentType = self::contentTypes['showInstancesList'][0])
+    public function showInstancesListAsyncWithHttpInfo($ends_after = null, $starts_before = null, string $contentType = self::contentTypes['showInstancesList'][0])
     {
         $returnType = '\Libretime\Client\Model\ShowInstance[]';
-        $request = $this->showInstancesListRequest($contentType);
+        $request = $this->showInstancesListRequest($ends_after, $starts_before, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -790,13 +798,17 @@ class ShowInstancesApi
     /**
      * Create request for operation 'showInstancesList'
      *
+     * @param  \DateTime|null $ends_after (optional)
+     * @param  \DateTime|null $starts_before (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['showInstancesList'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function showInstancesListRequest(string $contentType = self::contentTypes['showInstancesList'][0])
+    public function showInstancesListRequest($ends_after = null, $starts_before = null, string $contentType = self::contentTypes['showInstancesList'][0])
     {
+
+
 
 
         $resourcePath = '/api/v2/show-instances';
@@ -806,6 +818,24 @@ class ShowInstancesApi
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $ends_after,
+            'ends_after', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $starts_before,
+            'starts_before', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false // required
+        ) ?? []);
 
 
 

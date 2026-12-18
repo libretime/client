@@ -15,6 +15,7 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
+from datetime import datetime
 from pydantic import Field, StrictInt
 from typing import List, Optional
 from typing_extensions import Annotated
@@ -568,6 +569,8 @@ class ShowInstancesApi:
     @validate_call
     def show_instances_list(
         self,
+        ends_after: Optional[datetime] = None,
+        starts_before: Optional[datetime] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -584,6 +587,10 @@ class ShowInstancesApi:
         """show_instances_list
 
 
+        :param ends_after:
+        :type ends_after: datetime
+        :param starts_before:
+        :type starts_before: datetime
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -607,6 +614,8 @@ class ShowInstancesApi:
         """ # noqa: E501
 
         _param = self._show_instances_list_serialize(
+            ends_after=ends_after,
+            starts_before=starts_before,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -630,6 +639,8 @@ class ShowInstancesApi:
     @validate_call
     def show_instances_list_with_http_info(
         self,
+        ends_after: Optional[datetime] = None,
+        starts_before: Optional[datetime] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -646,6 +657,10 @@ class ShowInstancesApi:
         """show_instances_list
 
 
+        :param ends_after:
+        :type ends_after: datetime
+        :param starts_before:
+        :type starts_before: datetime
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -669,6 +684,8 @@ class ShowInstancesApi:
         """ # noqa: E501
 
         _param = self._show_instances_list_serialize(
+            ends_after=ends_after,
+            starts_before=starts_before,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -692,6 +709,8 @@ class ShowInstancesApi:
     @validate_call
     def show_instances_list_without_preload_content(
         self,
+        ends_after: Optional[datetime] = None,
+        starts_before: Optional[datetime] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -708,6 +727,10 @@ class ShowInstancesApi:
         """show_instances_list
 
 
+        :param ends_after:
+        :type ends_after: datetime
+        :param starts_before:
+        :type starts_before: datetime
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -731,6 +754,8 @@ class ShowInstancesApi:
         """ # noqa: E501
 
         _param = self._show_instances_list_serialize(
+            ends_after=ends_after,
+            starts_before=starts_before,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -749,6 +774,8 @@ class ShowInstancesApi:
 
     def _show_instances_list_serialize(
         self,
+        ends_after,
+        starts_before,
         _request_auth,
         _content_type,
         _headers,
@@ -771,6 +798,32 @@ class ShowInstancesApi:
 
         # process the path parameters
         # process the query parameters
+        if ends_after is not None:
+            if isinstance(ends_after, datetime):
+                _query_params.append(
+                    (
+                        'ends_after',
+                        ends_after.strftime(
+                            self.api_client.configuration.datetime_format
+                        )
+                    )
+                )
+            else:
+                _query_params.append(('ends_after', ends_after))
+            
+        if starts_before is not None:
+            if isinstance(starts_before, datetime):
+                _query_params.append(
+                    (
+                        'starts_before',
+                        starts_before.strftime(
+                            self.api_client.configuration.datetime_format
+                        )
+                    )
+                )
+            else:
+                _query_params.append(('starts_before', starts_before))
+            
         # process the header parameters
         # process the form parameters
         # process the body parameter

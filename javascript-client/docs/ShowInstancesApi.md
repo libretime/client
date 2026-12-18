@@ -127,11 +127,21 @@ import {
 const configuration = new Configuration();
 const apiInstance = new ShowInstancesApi(configuration);
 
-const { status, data } = await apiInstance.showInstancesList();
+let endsAfter: string; // (optional) (default to undefined)
+let startsBefore: string; // (optional) (default to undefined)
+
+const { status, data } = await apiInstance.showInstancesList(
+    endsAfter,
+    startsBefore
+);
 ```
 
 ### Parameters
-This endpoint does not have any parameters.
+
+|Name | Type | Description  | Notes|
+|------------- | ------------- | ------------- | -------------|
+| **endsAfter** | [**string**] |  | (optional) defaults to undefined|
+| **startsBefore** | [**string**] |  | (optional) defaults to undefined|
 
 
 ### Return type

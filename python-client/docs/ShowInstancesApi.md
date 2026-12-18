@@ -172,7 +172,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **show_instances_list**
-> List[ShowInstance] show_instances_list()
+> List[ShowInstance] show_instances_list(ends_after=ends_after, starts_before=starts_before)
 
 ### Example
 
@@ -212,9 +212,11 @@ configuration.api_key['cookieAuth'] = os.environ["API_KEY"]
 with libretime_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = libretime_client.ShowInstancesApi(api_client)
+    ends_after = '2013-10-20T19:20:30+01:00' # datetime |  (optional)
+    starts_before = '2013-10-20T19:20:30+01:00' # datetime |  (optional)
 
     try:
-        api_response = api_instance.show_instances_list()
+        api_response = api_instance.show_instances_list(ends_after=ends_after, starts_before=starts_before)
         print("The response of ShowInstancesApi->show_instances_list:\n")
         pprint(api_response)
     except Exception as e:
@@ -225,7 +227,11 @@ with libretime_client.ApiClient(configuration) as api_client:
 
 ### Parameters
 
-This endpoint does not need any parameter.
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **ends_after** | **datetime**|  | [optional] 
+ **starts_before** | **datetime**|  | [optional] 
 
 ### Return type
 

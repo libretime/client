@@ -110,10 +110,12 @@ export const ShowInstancesApiAxiosParamCreator = function (configuration?: Confi
         },
         /**
          * 
+         * @param {string} [endsAfter] 
+         * @param {string} [startsBefore] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        showInstancesList: async (options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
+        showInstancesList: async (endsAfter?: string, startsBefore?: string, options: RawAxiosRequestConfig = {}): Promise<RequestArgs> => {
             const localVarPath = `/api/v2/show-instances`;
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -131,6 +133,18 @@ export const ShowInstancesApiAxiosParamCreator = function (configuration?: Confi
             setBasicAuthToObject(localVarRequestOptions, configuration)
 
             // authentication cookieAuth required
+
+            if (endsAfter !== undefined) {
+                localVarQueryParameter['ends_after'] = (endsAfter as any instanceof Date) ?
+                    (endsAfter as any).toISOString() :
+                    endsAfter;
+            }
+
+            if (startsBefore !== undefined) {
+                localVarQueryParameter['starts_before'] = (startsBefore as any instanceof Date) ?
+                    (startsBefore as any).toISOString() :
+                    startsBefore;
+            }
 
             localVarHeaderParameter['Accept'] = 'application/json';
 
@@ -303,11 +317,13 @@ export const ShowInstancesApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
+         * @param {string} [endsAfter] 
+         * @param {string} [startsBefore] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async showInstancesList(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<ShowInstance>>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.showInstancesList(options);
+        async showInstancesList(endsAfter?: string, startsBefore?: string, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<ShowInstance>>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.showInstancesList(endsAfter, startsBefore, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
             const localVarOperationServerBasePath = operationServerMap['ShowInstancesApi.showInstancesList']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
@@ -379,11 +395,13 @@ export const ShowInstancesApiFactory = function (configuration?: Configuration, 
         },
         /**
          * 
+         * @param {string} [endsAfter] 
+         * @param {string} [startsBefore] 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        showInstancesList(options?: RawAxiosRequestConfig): AxiosPromise<Array<ShowInstance>> {
-            return localVarFp.showInstancesList(options).then((request) => request(axios, basePath));
+        showInstancesList(endsAfter?: string, startsBefore?: string, options?: RawAxiosRequestConfig): AxiosPromise<Array<ShowInstance>> {
+            return localVarFp.showInstancesList(endsAfter, startsBefore, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -443,11 +461,13 @@ export class ShowInstancesApi extends BaseAPI {
 
     /**
      * 
+     * @param {string} [endsAfter] 
+     * @param {string} [startsBefore] 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      */
-    public showInstancesList(options?: RawAxiosRequestConfig) {
-        return ShowInstancesApiFp(this.configuration).showInstancesList(options).then((request) => request(this.axios, this.basePath));
+    public showInstancesList(endsAfter?: string, startsBefore?: string, options?: RawAxiosRequestConfig) {
+        return ShowInstancesApiFp(this.configuration).showInstancesList(endsAfter, startsBefore, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
