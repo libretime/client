@@ -1,1 +1,1 @@
-FROM openapitools/openapi-generator-cli:v7.24.0
+FROM openapitools/openapi-generator-cli:v7.29.0
